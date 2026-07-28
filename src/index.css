@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", sans-serif;
+  --font-display: "Outfit", sans-serif;
+
+  --color-brand-ivory: #F7F5F0;
+  --color-brand-oak: #D4B895;
+  --color-brand-walnut: #5C4033;
+  --color-brand-stone: #8B8C89;
+  --color-brand-charcoal: #2C2C2C;
+  --color-brand-beige: #E8E3D9;
+  --color-brand-olive: #7A8B76;
+}
+
+@layer base {
+  html, body {
+    @apply bg-brand-ivory text-brand-charcoal font-sans antialiased selection:bg-brand-oak selection:text-brand-ivory;
+    overflow-x: hidden;
+    width: 100%;
+    line-height: 1.6;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-light tracking-[-0.02em] leading-tight;
+  }
+  
+  h1 {
+    @apply tracking-[-0.04em];
+  }
+  
+  a, button, input, select, textarea {
+    @apply focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-brand-charcoal/50;
+  }
+
+  /* Custom Transitions */
+  .transition-all, .transition-colors, .transition-opacity, .transition-transform {
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1) !important;
+  }
+}
+
+/* Custom hide scrollbar */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Lenis recommended css */
+html.lenis, html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
